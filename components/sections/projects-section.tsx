@@ -1,5 +1,7 @@
 "use client";
+// Legal uso de constantes!
 import { projects } from "@/constants/landing";
+// Pq não @/layout?
 import { FadeSection } from "../layout/fade-section";
 import { Text } from "../ui/base-text";
 import TitleSection from "./title-section";

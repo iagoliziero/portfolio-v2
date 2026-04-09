@@ -12,6 +12,7 @@ const ButtonMenu = ({
       onClick={onClick}
       className="group flex items-center justify-center relative z-10 rounded-[0.375rem] p-[5px] cursor-pointer border border-[#999]"
     >
+      {/* Esse componente precisa de um aria-label, ele é um elemento clicável e precisa ter um texto, nem que não seja legível. Aria-label cria um texto acessível pra esses casos (invisível) */}
       <svg
         fill="currentColor"
         viewBox="0 0 24 24"

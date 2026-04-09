@@ -5,7 +5,7 @@ import { heroLinksProps as links } from "@/types/types";
 import { useState } from "react";
 import { Text } from "../ui/base-text";
 import DropDownMenu from "../sections/drop-down-menu";
-
+// bem semantico, parabéns. Podia ser use server
 export function Header(){
   const [links] = useState<links[]>(data);
 

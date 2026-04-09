@@ -1,6 +1,6 @@
 import React from "react";
 import { Text } from "../ui/base-text";
-
+// Como esse componente só retorna texto estilizado não sei se compensa ele existir
 type titleSectionProps = {
   children: React.ReactNode;
   subtitle: string;

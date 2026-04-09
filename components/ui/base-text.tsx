@@ -17,7 +17,8 @@ const sizeClasses = {
   md: "text-md",
   lg: "text-lg",
 };
-
+// Mesma coisa aqui, não sei se faz sentido um componente só pra retornar um texto com cores
+// talvez fizesse mais sentido criar @utility ou @component no tailwind
 export const Text = ({
   children,
   className,

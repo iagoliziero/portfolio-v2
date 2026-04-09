@@ -1,5 +1,7 @@
 "use client"
 
+// bom uso de motion, se fosse use server, vc não precisaria mandar
+// o framer-motion inteiro pro cliente
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
 

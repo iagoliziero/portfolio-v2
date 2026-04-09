@@ -1,5 +1,7 @@
 "use client";
-
+// Aqui tá header, mas é um footer, creio que tu não precisava da section interna também
+// Se seu container só alinha UM elemento, há chances de vc não precisar dele
+// Podia ser use server
 import { Text } from "../ui/base-text";
 
 export function Footer() {
