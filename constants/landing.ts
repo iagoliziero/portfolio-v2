@@ -4,24 +4,35 @@ import {
   stackProps as stacks,
 } from "@/types/types";
 
-export const heroLinks: links[] = [
-  {
-    label: "Sobre",
-    href: "#about",
-  },
-  {
-    label: "Stack",
-    href: "#stack",
-  },
-  {
-    label: "Projetos",
-    href: "#projects",
-  },
-  {
-    label: "Contato",
-    href: "#contact",
-  },
+// Todo o texto do site mora aqui: troque à vontade sem mexer nos componentes.
+
+export const navLinks: links[] = [
+  { label: "Sobre", href: "#about" },
+  { label: "Stack", href: "#stack" },
+  { label: "Projetos", href: "#projects" },
+  { label: "Contato", href: "#contact" },
 ];
+
+export const hero = {
+  name: "Iago Liziero",
+  role: "Desenvolvedor full stack",
+  primaryCta: "Ver projetos",
+  secondaryCta: "Falar comigo",
+  scrollCue: "Role para explorar",
+};
+
+export const about = {
+  title: "Sobre",
+  paragraphs: [
+    "Eu sou Iago Liziero, desenvolvedor full stack júnior, em início de carreira, e gosto de entender antes de construir. Antes de escrever código, penso no problema, no contexto e em quem vai usar a solução.",
+    "Meu foco está em construir interfaces claras e backends robustos. Hoje, trabalho desenvolvendo aplicações web full stack e busco evoluir em arquitetura de sistemas e design de APIs.",
+  ],
+};
+
+export const stackSection = {
+  title: "Stack",
+  note: "Isso é o que eu realmente uso no dia a dia.",
+};
 
 export const stack: stacks[] = [
   {
@@ -40,7 +51,7 @@ export const stack: stacks[] = [
   {
     id: 2,
     stackType: "backend",
-    stackItems: ["PHP", "Laravel", "Selenium" , "Node.js", "Express.js"],
+    stackItems: ["PHP", "Laravel", "Selenium", "Node.js", "Express.js"],
   },
   {
     id: 3,
@@ -53,6 +64,19 @@ export const stack: stacks[] = [
     stackItems: ["Git", "GitHub", "Docker", "Rancher Desktop"],
   },
 ];
+
+export const stackLabels: Record<stacks["stackType"], string> = {
+  frontend: "Frontend",
+  backend: "Backend",
+  database: "Banco de dados",
+  devops: "DevOps",
+  other: "Outros",
+};
+
+export const projectsSection = {
+  title: "Projetos",
+  linkLabel: "Ver código no GitHub",
+};
 
 export const projects: project[] = [
   {
@@ -72,6 +96,18 @@ export const projects: project[] = [
     solution: "Backend em Node.js com JWT e PostgreSQL.",
     stack: ["Node.js", "JavaScript", "Express", "JWT", "PostgreSQL"],
     link: "https://github.com/iagoliziero/backend-peakform",
-  }
-  
+  },
 ];
+
+export const contact = {
+  title: "Vamos conversar?",
+  text: "Aberto a conversas sobre software, ideias ou projetos interessantes.",
+  email: "contatoiagoliziero@gmail.com",
+  links: [
+    { label: "GitHub", href: "https://github.com/iagoliziero" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/iagoliziero/" },
+  ] satisfies links[],
+};
+
+// Títulos gigantes que aparecem atrás da cena 3D em cada seção (o início não tem).
+export const sceneTitles = ["", "SOBRE", "STACK", "PROJETOS", "CONTATO"];

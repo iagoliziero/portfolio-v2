@@ -1,53 +1,40 @@
-"use client";
-import { Send } from "lucide-react";
-import { FadeSection } from "../layout/fade-section";
-import { Text } from "../ui/base-text";
-import { FloatingIcon } from "./floating-icon";
-import TitleSection from "./title-section";
+import { contact } from "@/constants/landing";
+import { Appear } from "../motion/appear";
+import { Magnetic } from "../motion/magnetic";
+import { SplitReveal } from "../motion/split-reveal";
 
+// O @ de partículas fica no alto; o convite e o e-mail, embaixo.
 export default function Contact() {
   return (
-    <FadeSection>
-      <section className="flex flex-col w-full gap-10 lg:gap-12">
-        <div className="mx-auto max-w-5xl flex flex-col gap-10 lg:gap-12 px-6 w-[90%] lg:w-[70%] xl:w-[60%] 2xl:w-[45%]">
-        <div className="relative">
-          <FloatingIcon>
-            <Send size={55} />
-          </FloatingIcon>
-        </div>
-          <div className="flex flex-col gap-4">
-            <TitleSection subtitle="Vamos conversar."> Contato </TitleSection>
-          </div>
-          <div className="flex flex-col gap-7">
-            <Text colors="foreground" size="md" className="leading-relaxed">
-              Aberto a conversas sobre software, ideias ou projetos
-              interessantes.
-            </Text>
-            <ul className="list-none flex flex-col lg:flex-row gap-4 lg:gap-10">
-              <nav className="flex flex-row gap-6 text-sm md:text-md flex-wrap">
-                <li className="font-semibold animate-fade-in-delay-3">
-                  {" "}
-                  <a
-                    className="text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors"
-                    href="mailto:contatoiagoliziero@gmail.com"
-                  >
-                    {" "}
-                    contatoiagoliziero@gmail.com
-                  </a>
-                </li>
-                <li className="text-muted-foreground hover:text-foreground">
-                  {" "}
-                  <a href="https://github.com/iagoliziero" target="_blank" rel="noopener noreferrer">Github</a>{" "}
-                </li>
-                <li className="text-muted-foreground hover:text-foreground">
-                  {" "}
-                  <a href="https://www.linkedin.com/in/iagoliziero/" target="_blank" rel="noopener noreferrer">Linkedin</a>{" "}
-                </li>
-              </nav>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </FadeSection>
+    <section
+      id="contact"
+      data-scene="4"
+      aria-labelledby="contact-title"
+      className="relative mx-auto flex min-h-svh w-full max-w-7xl flex-col items-center justify-end px-5 pb-[12svh] text-center sm:px-8"
+    >
+      <SplitReveal id="contact-title" className="font-display text-heading expanded text-balance">
+        {contact.title}
+      </SplitReveal>
+      <Appear className="mt-6 flex flex-col items-center gap-8">
+        <p className="max-w-xl text-lead text-nevoa">{contact.text}</p>
+        <Magnetic strength={0.12}>
+          {/* Em telas estreitas, o e-mail quebra antes do @, não no meio do domínio. */}
+          <a href={`mailto:${contact.email}`} className="email-link font-display text-mail expanded wrap-anywhere">
+            {contact.email.split("@")[0]}
+            <wbr />@{contact.email.split("@")[1]}
+          </a>
+        </Magnetic>
+        <ul className="flex gap-8">
+          {contact.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+                {link.label}
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Appear>
+    </section>
   );
 }

@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# skills de agentes instaladas localmente; o skills-lock.json fica no git
+# e reinstala tudo com: npx skills experimental_install
+/.agents/
+/.claude/skills/

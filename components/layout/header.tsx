@@ -1,28 +1,18 @@
-"use client";
-
-import { heroLinks as data } from "@/constants/landing";
-import { heroLinksProps as links } from "@/types/types";
-import { useState } from "react";
-import { Text } from "../ui/base-text";
+import { navLinks } from "@/constants/landing";
 import DropDownMenu from "../sections/drop-down-menu";
 
-export function Header(){
-  const [links] = useState<links[]>(data);
-
+export function Header() {
   return (
-    <header className="w-full fixed top-0 z-50 mb-32 flex items-center justify-center p-6 border-b border-border backdrop-blur-[0.3em]">
-      <section className="flex items-center justify-between w-[90%] lg:w-[70%] xl:w-[60%] 2xl:w-[45%]">
-        <Text size="lg" className="font-bold font-serif">
-          dev.
-        </Text>
-        <nav>
-          <ul className="hidden lg:flex lg:gap-6">
-            {links?.map((link, index) => (
-              <li key={index}>
-                <a
-                  href={link.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors text-md"
-                >
+    <header className="fixed inset-x-0 top-0 z-50 bg-noite/70 backdrop-blur-md">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a href="#top" className="font-display font-extrabold tracking-tight expanded">
+          Iago Liziero
+        </a>
+        <nav aria-label="Seções" className="hidden lg:block">
+          <ul className="flex gap-8">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="nav-link">
                   {link.label}
                 </a>
               </li>
@@ -30,7 +20,7 @@ export function Header(){
           </ul>
         </nav>
         <DropDownMenu />
-      </section>
+      </div>
     </header>
   );
-};
+}

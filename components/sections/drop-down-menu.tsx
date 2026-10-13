@@ -1,44 +1,43 @@
-import { heroLinks as data } from "@/constants/landing";
-import { heroLinksProps as links } from "@/types/types";
-import { useState } from "react";
+"use client";
+
+import { navLinks } from "@/constants/landing";
+import { useEffect, useState } from "react";
 import ButtonMenu from "../ui/base-button-menu";
 
 const DropDownMenu = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const closeMenu = () => setIsOpen(false);
-  const toggleMenu = () => setIsOpen((prev) => !prev);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   return (
-    <>
-      <div className="flex lg:hidden">
-        <ButtonMenu isOpen={isOpen} onClick={toggleMenu} />
-      </div>
+    <div className="lg:hidden">
+      <ButtonMenu
+        isOpen={isOpen}
+        controls="mobile-menu"
+        onClick={() => setIsOpen((prev) => !prev)}
+      />
 
       <nav
-        className={`
-        absolute top-28 right-7 z-50
-        border border-border p-5 rounded-lg
-        bg-background/90
-        transition-all duration-300 ease-out
-         ${
-           isOpen
-             ? "opacity-100 translate-y-0 pointer-events-auto"
-             : "opacity-0 -translate-y-3 pointer-events-none"
-         }
-    `}
+        id="mobile-menu"
+        aria-label="Seções"
+        className={`absolute right-5 top-full mt-2 w-56 origin-top-right rounded-2xl border border-borda bg-superficie p-6 transition-[opacity,scale,visibility] duration-200 ease-out sm:right-8 ${
+          isOpen ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
+        }`}
       >
-        <ul className="flex flex-col gap-6 lg:hidden">
-          {data.map((link, index) => (
-            <li key={index}>
+        <ul className="flex flex-col gap-5">
+          {navLinks.map((link) => (
+            <li key={link.href}>
               <a
                 href={link.href}
-                onClick={() => {
-                  setTimeout(() => {
-                    closeMenu();
-                  }, 300);
-                }}
-                className="text-muted-foreground transition-colors active:text-primary duration-300"
+                onClick={() => setIsOpen(false)}
+                className="text-lead text-nevoa transition-colors hover:text-luz"
               >
                 {link.label}
               </a>
@@ -46,7 +45,7 @@ const DropDownMenu = () => {
           ))}
         </ul>
       </nav>
-    </>
+    </div>
   );
 };
 

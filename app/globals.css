@@ -1,30 +1,256 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #4D6A99;
-  --color-secondary: #0f172a;
-  --color-background: #FCFCFB;
-  --color-background-secondary: #F5F5F5;
-  --color-foreground: #1D212B;
-  --color-muted-foreground: #737882;
-  --color-border: #E5E1DA;
+  --color-noite: #0b0c16;
+  --color-superficie: #12142a;
+  --color-luz: #f4f2ff;
+  --color-nevoa: #a3a8c3;
+  --color-lavanda: #a69bff;
+  --color-ciano: #6fe0ff;
+  --color-borda: #262a45;
 
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+  --text-display: clamp(3rem, 0.9rem + 7.2vw, 6rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  --text-heading: clamp(2.5rem, 1.1rem + 4.4vw, 5rem);
+  --text-heading--line-height: 0.95;
+  --text-heading--letter-spacing: -0.03em;
+  --text-heading--font-weight: 800;
+
+  --text-title: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 800;
+
+  --text-lead: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+  --text-lead--line-height: 1.55;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+
+  --text-mail: clamp(1.4rem, 0.5rem + 3.4vw, 3.4rem);
+  --text-mail--line-height: 1.1;
+  --text-mail--letter-spacing: -0.02em;
+  --text-mail--font-weight: 800;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body, html {
-  font-family: Arial, Helvetica, sans-serif;
-  scroll-behavior: smooth !important;
-  overflow-x: hidden;
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 
-* {
-  cursor: none;
+@utility expanded {
+  font-stretch: 125%;
 }
 
-@media (max-width: 768px) {
-  * {
-    cursor: auto;
+@utility link {
+  color: var(--color-ciano);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, var(--color-ciano) 45%, transparent);
+  transition: text-decoration-color 200ms ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@layer base {
+  html {
+    position: relative;
+    background-color: var(--color-noite);
+    color-scheme: dark;
+    scrollbar-color: var(--color-borda) var(--color-noite);
+  }
+
+  body {
+    background-color: var(--color-noite);
+    color: var(--color-luz);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-lavanda) 45%, transparent);
+    color: var(--color-luz);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ciano);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-noite);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-borda);
+    border: 2px solid var(--color-noite);
+    border-radius: 999px;
+  }
+
+  /* O texto do início fica escondido até o GSAP montar a entrada. Se o
+     JavaScript falhar, ele aparece sozinho depois de 4 segundos. */
+  html[data-motion="on"] [data-reveal] {
+    visibility: hidden;
+    animation: reveal-fallback 0s 4s forwards;
+  }
+}
+
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    scale: 1 0;
+    opacity: 1;
+  }
+  60% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease,
+      scale 160ms ease-out;
+  }
+
+  .btn:active {
+    scale: 0.97;
+  }
+
+  .btn-solid {
+    background-color: var(--color-luz);
+    color: var(--color-noite);
+  }
+
+  .btn-solid:hover {
+    background-color: var(--color-lavanda);
+  }
+
+  .btn-ghost {
+    color: var(--color-luz);
+    background-color: color-mix(in srgb, var(--color-noite) 60%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-luz) 45%, transparent);
+  }
+
+  .btn-ghost:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-luz);
+  }
+
+  .nav-link {
+    position: relative;
+    color: var(--color-nevoa);
+    transition: color 200ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1.5px;
+    background-color: var(--color-lavanda);
+    scale: 0 1;
+    transform-origin: right;
+    transition: scale 400ms var(--ease-out-expo);
+  }
+
+  .nav-link:hover {
+    color: var(--color-luz);
+  }
+
+  .nav-link:hover::after {
+    scale: 1 1;
+    transform-origin: left;
+  }
+
+  .hero-halo {
+    position: absolute;
+    inset: -18% -12%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-noite) 80%, transparent), transparent);
+  }
+
+  .scroll-line {
+    display: block;
+    width: 1.5px;
+    height: 48px;
+    background: linear-gradient(var(--color-luz), transparent);
+    transform-origin: top;
+    animation: scroll-line 2.4s var(--ease-out-expo) infinite;
+  }
+
+  .panel {
+    position: relative;
+  }
+
+  @media (max-width: 1023px) {
+    .panel {
+      padding: 1.5rem;
+      border-radius: 1rem;
+      background-color: color-mix(in srgb, var(--color-noite) 82%, transparent);
+    }
+  }
+
+  .email-link {
+    position: relative;
+    color: var(--color-luz);
+  }
+
+  .email-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.08em;
+    height: 2px;
+    background-color: var(--color-lavanda);
+    scale: 0.12 1;
+    transform-origin: left;
+    transition: scale 600ms var(--ease-out-expo);
+  }
+
+  .email-link:hover::after,
+  .email-link:focus-visible::after {
+    scale: 1 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-line {
+      animation: none;
+    }
   }
 }

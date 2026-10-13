@@ -1,117 +1,25 @@
-"use client";
-import { projects } from "@/constants/landing";
-import { FadeSection } from "../layout/fade-section";
-import { Text } from "../ui/base-text";
-import TitleSection from "./title-section";
-import { Github, Rocket } from "lucide-react";
-import { FloatingIcon } from "./floating-icon";
+import { projects, projectsSection } from "@/constants/landing";
+import { ProjectCard } from "../motion/project-card";
+import { SplitReveal } from "../motion/split-reveal";
 
+const ACCENTS = ["#a69bff", "#6fe0ff"];
+
+// A "tela" de partículas ondula no alto; os cards ficam embaixo.
 export default function Projects() {
   return (
-    <section className="flex flex-col w-full gap-10 lg:gap-12">
-      <div className="mx-auto max-w-5xl flex flex-col gap-10 lg:gap-12 px-6 w-[90%] lg:w-[70%] xl:w-[60%] 2xl:w-[45%]">
-        <div className="relative">
-          <FloatingIcon>
-            <Rocket size={55} />
-          </FloatingIcon>
-        </div>
-        <FadeSection>
-          <div className="flex flex-col gap-4">
-            <TitleSection subtitle="O que desenvolvi."> Projetos </TitleSection>
-          </div>
-        </FadeSection>
-        <div className="flex flex-col gap-20">
-          {projects.map((project, index) => (
-            <FadeSection key={project.id}>
-              <div key={project.id} className="flex flex-col gap-4 bprder-t">
-                <div className="flex justify-between items-center">
-                  <Text
-                    colors="foreground"
-                    size="lg"
-                    className="font-serif lg:text-xl font-medium"
-                  >
-                    {project.title}
-                  </Text>
-
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary font-medium hover:underline"
-                    >
-                      <Github size={20} />
-                    </a>
-                  )}
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Text
-                    colors="primary"
-                    size="sm"
-                    className="font-semibold capitalize"
-                  >
-                    Contexto
-                  </Text>
-                  <Text
-                    colors="foreground"
-                    size="md"
-                    className="leading-relaxed"
-                  >
-                    {project.context}
-                  </Text>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Text
-                    colors="primary"
-                    size="sm"
-                    className="font-semibold capitalize"
-                  >
-                    Problema
-                  </Text>
-                  <Text
-                    colors="foreground"
-                    size="md"
-                    className="leading-relaxed"
-                  >
-                    {project.problem}
-                  </Text>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Text
-                    colors="primary"
-                    size="sm"
-                    className="font-semibold capitalize"
-                  >
-                    Decisão técnica
-                  </Text>
-                  <Text
-                    colors="foreground"
-                    size="md"
-                    className="leading-relaxed"
-                  >
-                    {project.solution}
-                  </Text>
-                </div>
-
-                <div className="flex gap-2 mt-4 flex-wrap">
-                  {project.stack.map((tech, techIndex) => (
-                    <Text
-                      key={techIndex}
-                      size="md"
-                      className="bg-muted px-2 py-1 rounded-md bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors"
-                    >
-                      {tech}
-                    </Text>
-                  ))}
-                </div>
-
-                {index < projects.length - 1 && (
-                  <hr className="border-t border-muted-foreground/30 mt-4" />
-                )}
-              </div>
-            </FadeSection>
-          ))}
-        </div>
+    <section
+      id="projects"
+      data-scene="3"
+      aria-labelledby="projects-title"
+      className="relative mx-auto flex min-h-[150svh] w-full max-w-7xl flex-col justify-end px-5 pb-[12svh] sm:px-8"
+    >
+      <SplitReveal id="projects-title" className="font-display text-heading expanded">
+        {projectsSection.title}
+      </SplitReveal>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {projects.map((project, i) => (
+          <ProjectCard key={project.id} project={project} accent={ACCENTS[i % ACCENTS.length]} linkLabel={projectsSection.linkLabel} />
+        ))}
       </div>
     </section>
   );

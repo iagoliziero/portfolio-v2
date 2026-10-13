@@ -1,20 +1,25 @@
-import { useState } from "react";
-
 const ButtonMenu = ({
   isOpen,
+  controls,
   onClick,
 }: {
   isOpen: boolean;
+  controls: string;
   onClick: () => void;
 }) => {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className="group flex items-center justify-center relative z-10 rounded-[0.375rem] p-[5px] cursor-pointer border border-[#999]"
+      aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+      aria-expanded={isOpen}
+      aria-controls={controls}
+      className="group relative z-10 flex cursor-pointer items-center justify-center rounded-lg border border-borda p-1.25 text-luz transition-transform duration-150 active:scale-95"
     >
       <svg
         fill="currentColor"
         viewBox="0 0 24 24"
+        aria-hidden
         className={`
           w-7 h-7 overflow-visible transition-transform duration-300
           ${isOpen ? "rotate-45" : ""}
